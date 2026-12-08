@@ -61,6 +61,18 @@ let rubrica = {
 
     }
 
+  },
+
+  modificaContatto : function(nome, nuovoNumero){
+
+    let contattoTrovato = this.contatti.find((contatto)=>contatto.nome == nome);
+    if (contattoTrovato) {
+      contattoTrovato.telefono = nuovoNumero;
+    
+    } else {
+      console.log('Contatto non trovato');
+      
+    }
   }
 
 }
@@ -77,4 +89,8 @@ console.log('-----');
 rubrica.eliminaContatto('Antonio');
 console.log('-----');
 rubrica.aggiungiNuovoContatto('Piero','3207630958');
+rubrica.mostraContatti();
+console.log('-----');
+
+rubrica.modificaContatto('Piero', '3207541203');
 rubrica.mostraContatti();
